@@ -1,0 +1,33 @@
+Project: Focus Mode Console (Arduino) ⋆. 𐙚 ˚
+
+ Goal:
+Create a simple physical focus timer utilizing an exisiting project's code that uses LED indicators to represent the stages of a Pomodoro session.
+
+System Logic:
+The system waits for a button press. When triggered, the microcontroller enters a sequence of timed states:
+
+1. Focus State
+   Red LED turns on for the main focus session (15 minutes but to make it easier to show in the demo we consider 15 seconds as 15 minutes).
+
+2. Warning State
+   Yellow LED indicates that the focus period is about to end (3 minutes/3 seconds).
+
+3. Break State
+   Green LED signals a short break before returning to idle (5 minutes/5 seconds).
+
+Implementation:
+State transitions are implemented using delay-based timers. The Arduino controls the LEDs by writing HIGH or LOW signals to the output pins.
+
+Button Input
+The push button uses INPUT_PULLUP configuration meaning the input pin reads HIGH normally and LOW when pressed.
+
+Debugging Notes
+Initial LED behavior did not match expected colors because the physical wiring did not match the code pin assignments. The correct LED-to-pin mapping was identified and updated in the program.
+
+The button input was also tested to ensure the system only triggers when pressed rather than repeatedly firing during a press.
+
+Lessons Learned
+
+* Hardware pin mappings must match the code definitions.
+* Simple state machines can be implemented using timed transitions.
+* Serial monitor output is useful for debugging embedded systems.
